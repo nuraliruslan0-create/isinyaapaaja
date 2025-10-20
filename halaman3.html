@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erorrr</title>
+    <style>
+        /* CSS-nya sengaja dibuat "rusak" */
+        
+        body {
+            font-family: 'Courier New', monospace; /* Font ala komputer error */
+            background: #fce4ec; /* Background masih pink, biar kaget */
+            color: #000;
+            margin: 0;
+            padding: 30px;
+        }
+        
+        h1 {
+            color: red; /* Warna error */
+            font-size: 3rem;
+            text-align: center;
+            /* Efek miring seolah-olah "jatuh" */
+            transform: rotate(-7deg); 
+            animation: shake 0.5s infinite;
+        }
+
+        /* Animasi gemetar */
+        @keyframes shake {
+          0% { transform: translate(1px, 1px) rotate(-7deg); }
+          10% { transform: translate(-1px, -2px) rotate(-6deg); }
+          20% { transform: translate(-3px, 0px) rotate(-8deg); }
+          30% { transform: translate(3px, 2px) rotate(-7deg); }
+          40% { transform: translate(1px, -1px) rotate(-6deg); }
+          50% { transform: translate(-1px, 2px) rotate(-8deg); }
+          60% { transform: translate(-3px, 1px) rotate(-7deg); }
+          70% { transform: translate(3px, 1px) rotate(-6deg); }
+          80% { transform: translate(-1px, -1px) rotate(-8deg); }
+          90% { transform: translate(1px, 2px) rotate(-7deg); }
+          100% { transform: translate(1px, -2px) rotate(-6deg); }
+        }
+
+        p {
+            font-size: 1.5rem;
+            color: #333;
+        }
+        
+        .pesan-tersembunyi {
+            font-family: Arial, sans-serif; /* Balik ke font normal */
+            font-size: 1.2rem;
+            color: #444;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .tombol {
+            /* Tombolnya kita buat jadi "normal" lagi */
+            background-color: #008000; /* Warna HIJAU, tanda "selamat" */
+            color: white;
+            padding: 20px 30px; /* Bikin lebih besar */
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .tombol:hover {
+            background-color: #006400;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>LHO. KOK?!</h1>
+    
+    <p>File 'semangat_halaman_3.txt' not found.</p>
+    <p>ERROR 404: Ekspektasi tidak ditemukan.</p>
+    <p>Coba lagi...</p>
+    <p>...</p>
+    <p>...</p>
+
+    <div class="pesan-tersembunyi">
+        <p>Eh, tapi... sadar nggak?</p>
+        <p>Hidup itu kayak halaman ini. Kadang kelihatannya <em>error</em>, berantakan, dan nggak sesuai sama sekali dengan apa yang kamu harapkan.</p>
+        <p>Tapi nggak apa-apa. Selama tombol di bawah ini masih ada, itu artinya masih ada jalan untuk <strong>mulai lagi dari awal</strong>.</p>
+        
+        <a href="index.html" class="tombol">✅ Mulai Lagi (Kembali ke Awal)</a>
+        <a href="halaman4.html" class="tombol">apa mau lanjut aja pantang menyerah? &rarr;</a>
+    </div>
+
+</body>
+</html>

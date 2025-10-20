@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman 4 - Sebuah Pesan Untukmu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fce4ec; /* Pink muda */
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        /* === KODE UNTUK "TIRAI" OVERLAY === */
+        #welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fce4ec; /* Samakan dengan background body */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 9999; /* Pastikan di paling depan */
+            transition: opacity 0.5s ease-out; /* Animasi menghilang */
+        }
+        
+        .overlay-content h2 {
+            font-family: 'Poppins', sans-serif; /* Ganti font biar beda */
+            font-size: 2rem;
+            color: #c2185b;
+            animation: pulse 1.5s infinite;
+        }
+        
+        /* Animasi "berdenyut" untuk teks */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+        
+        /* === KODE KONTEN ASLI === */
+        
+        /* Konten utama kita sembunyikan dulu */
+        #main-content {
+            visibility: hidden; /* Sembunyi, tapi tetap ambil ruang */
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh; /* Sesuaikan tinggi */
+        }
+
+        .container {
+            text-align: center;
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        
+        h1 {
+            color: #c2185b;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .pesan {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #444;
+            text-align: left;
+            border-top: 2px solid #fce4ec;
+            border-bottom: 2px solid #fce4ec;
+            padding: 25px 0;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .pesan p { margin: 15px 0; }
+        
+        .penutup {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ad1457;
+            text-align: center;
+        }
+
+        .tombol {
+            background-color: #008000;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .tombol:hover {
+            background-color: #006400;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-overlay">
+        <div class="overlay-content">
+            <h2>Sentuh untuk sebuah pesan...</h2>
+        </div>
+    </div>
+
+    <div id="main-content">
+       <div class="container">
+        <h1>kita mencoba alay dikit wkwk...</h1>
+
+        <div class="pesan">
+            <p>Hei, firli.</p>
+            <p>Aku tahu hari-hari lagi berantakan. Rasanya semua datang sekaligus ya? Tugas numpuk, skripsi nggak ada habisnya, kerjaan juga minta perhatian.</p>
+            <p>ditambah laptopnya geselin lagi ya</p>
+            <p>Napas dulu. Sebentar aja. Istirahat itu bukan dosa, itu kebutuhan. Duniamu nggak akan runtuh kalau kamu ambil jeda 10 menit untuk sekadar tutup mata.</p>
+            <p>Kamu sudah sejauh ini. Itu pencapaian luar biasa.</p>
+        </div>
+        
+        <p class="penutup">
+            Satu per satu ya. Pelan-pelan aja.<br>Kamu bisa.
+        </p>
+            
+            <a href="index.html" class="tombol">🍀 Mulai Hari Baru (Kembali ke Awal)</a>
+        </div>
+    </div>
+
+    <script>
+        // 3. INI JAVASCRIPT UNTUK MEMBUATNYA BEKERJA
+
+        // Buat elemen audio-nya "di balik layar" (tidak terlihat)
+        // GANTI "musik_tenang.mp3" dengan nama file lagumu
+        const music = new Audio('musik_dong.mp3');
+        music.loop = true; // Agar lagunya mengulang otomatis
+
+        // Ambil elemen-elemen dari HTML
+        const overlay = document.getElementById('welcome-overlay');
+        const mainContent = document.getElementById('main-content');
+
+        // Fungsi yang akan dijalankan saat overlay diklik
+        function startWebsite() {
+            // Mainkan musik.
+            // Ini 100% DIJAMIN BISA karena dipicu oleh klik pengunjung
+            music.play();
+
+            // 1. Sembunyikan overlay-nya (dengan animasi)
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 500); // 500ms = durasi transisi di CSS
+
+            // 2. Tampilkan konten utamanya (dengan animasi)
+            mainContent.style.visibility = 'visible';
+            mainContent.style.opacity = '1';
+        }
+
+        // Tambahkan "pendengar" ke overlay. Jika diklik, jalankan fungsi startWebsite
+        overlay.addEventListener('click', startWebsite);
+    </script>
+
+</body>
+</html>
